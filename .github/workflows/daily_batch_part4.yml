@@ -157,12 +157,31 @@ jobs:
           echo "⚠️ data/json_export 폴더가 존재하지 않습니다."
         fi
 
+    - name: 📊 완료 배치 상태 JSON 생성
+      env:
+        DB_ENCRYPTION_KEY: ${{ secrets.DB_ENCRYPTION_KEY }}
+      run: |
+        python sgt_inference_batch/export_batch_status.py --status SUCCESS --part part4 || true
+
     - name: 💾 로그 파일만 GitHub에 자동 저장 (Commit & Push)
       run: |
         git config --global user.name "github-actions[bot]"
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
         
-        git add sgt_inference_batch/scheduler_log.txt || true
+        git add sgt_inference_batch/scheduler_log.txt sgt_inference_batch/batch_status.json || true
         
         git commit -m "🚀 [Auto] 일배치 Part 4 완료 (AI 추론 및 JSON 암호화 완료 - $(date +'%Y-%m-%d %H:%M:%S'))" || echo "No changes to commit"
         git push origin main
+
+    - name: 📊 실패 시 배치 상태 JSON 기록
+      if: failure()
+      env:
+        DB_ENCRYPTION_KEY: ${{ secrets.DB_ENCRYPTION_KEY }}
+      run: |
+        python sgt_inference_batch/export_batch_status.py --status FAILED --part part4 || true
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+        git add sgt_inference_batch/batch_status.json || true
+        git commit -m "📊 [Status] 일배치 Part 4 실패 기록 ($(date +'%Y-%m-%d %H:%M:%S'))" || echo "No status changes"
+        git pull --rebase origin main || true
+        git push origin main || true

@@ -96,9 +96,17 @@ jobs:
       working-directory: ./sgt_inference_batch
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        DB_ENCRYPTION_KEY: ${{ secrets.DB_ENCRYPTION_KEY }}
       run: |
         if [ -f "HOLIDAY.flag" ]; then
           echo "휴장일이 감지되었습니다. 배치를 중단합니다."
+          python export_batch_status.py --status HOLIDAY --part part1 || true
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add batch_status.json || true
+          git commit -m "📊 [Status] 휴장일 배치 상태 기록 (Part 1 - $(date +'%Y-%m-%d %H:%M:%S'))" || echo "No status changes"
+          git pull --rebase origin main || true
+          git push origin main || true
           gh run cancel ${{ github.run_id }}
           sleep 60
         fi
@@ -137,3 +145,16 @@ jobs:
         git add sgt_inference_batch/scheduler_log.txt || true
         git commit -m "🚀 [Auto] 일배치 Part 1 완료 ($(date +'%Y-%m-%d %H:%M:%S'))" || echo "No changes to commit"
         git push origin main
+
+    - name: 📊 실패 시 배치 상태 JSON 기록
+      if: failure()
+      env:
+        DB_ENCRYPTION_KEY: ${{ secrets.DB_ENCRYPTION_KEY }}
+      run: |
+        python sgt_inference_batch/export_batch_status.py --status FAILED --part part1 || true
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+        git add sgt_inference_batch/batch_status.json || true
+        git commit -m "📊 [Status] 일배치 Part 1 실패 기록 ($(date +'%Y-%m-%d %H:%M:%S'))" || echo "No status changes"
+        git pull --rebase origin main || true
+        git push origin main || true
