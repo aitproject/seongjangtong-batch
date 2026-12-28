@@ -84,8 +84,6 @@ jobs:
         DART_API_KEY: ${{ secrets.DART_API_KEY }}
         DB_ENCRYPTION_KEY: ${{ secrets.DB_ENCRYPTION_KEY }}
         ENABLE_JSON_ENCRYPTION: "1"
-        KRX_ID: ${{ secrets.KRX_ID }}
-        KRX_PW: ${{ secrets.KRX_PW }}
       run: |
         # Part 3에서 전달받은 파라미터(기준일자) 파일을 읽어옴
         if [ -f "batch_args.txt" ]; then

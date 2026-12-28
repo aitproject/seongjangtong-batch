@@ -75,8 +75,6 @@ jobs:
       env:
         DART_API_KEY: ${{ secrets.DART_API_KEY }}
         DB_ENCRYPTION_KEY: ${{ secrets.DB_ENCRYPTION_KEY }}
-        KRX_ID: ${{ secrets.KRX_ID }}
-        KRX_PW: ${{ secrets.KRX_PW }}
       run: |
         # KST 기준 실행일자 지정
         if [ -z "${{ github.event.inputs.extra_args }}" ]; then
