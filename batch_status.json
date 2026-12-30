@@ -1,0 +1,172 @@
+{
+  "status": "SUCCESS",
+  "part": "part4",
+  "target_date": "20261230",
+  "updated_at": "2026-12-30T22:15:01+09:00",
+  "stock_master": {
+    "total": 5153,
+    "active": 2774,
+    "delisted": 2379,
+    "today_updated_count": 2774,
+    "updated_at": "2026-12-30T19:16:26.054789"
+  },
+  "tables": {
+    "daily_price": {
+      "latest_date": "2026-12-30",
+      "latest_count": 2672,
+      "total_count": 775276
+    },
+    "investor_trading": {
+      "latest_date": "2026-12-30",
+      "latest_count": 2555,
+      "total_count": 212749
+    },
+    "short_selling": {
+      "latest_date": "2026-12-28",
+      "latest_count": 2672,
+      "total_count": 381424
+    },
+    "valuation_daily": {
+      "latest_date": "2026-12-30",
+      "latest_count": 2626,
+      "total_count": 54966
+    },
+    "etf_data": {
+      "latest_date": "2026-12-30",
+      "latest_count": 16,
+      "total_count": 4240
+    },
+    "corporate_events": {
+      "latest_date": "2026-12-30",
+      "latest_count": 52,
+      "total_count": 22433
+    },
+    "ai_inference_results": {
+      "latest_date": "20261230",
+      "latest_count": 2368,
+      "total_count": 162166
+    }
+  },
+  "recent_logs": [
+    {
+      "script_name": "7y_13_export_json",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:10:26.183992",
+      "finished_at": "2026-12-30T22:14:20.510752",
+      "message": ""
+    },
+    {
+      "script_name": "7y_13_export_json",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:10:26.183992",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_12_run_ai_inference",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:10:20.164598",
+      "finished_at": "2026-12-30T22:10:26.181726",
+      "message": ""
+    },
+    {
+      "script_name": "7y_12_run_ai_inference",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:10:20.164598",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_10_calculate_features_daily",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:07:10.709388",
+      "finished_at": "2026-12-30T22:07:23.113334",
+      "message": ""
+    },
+    {
+      "script_name": "7y_10_calculate_features_daily",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:07:10.709388",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_09_calculate_features_monthly",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:07:07.512177",
+      "finished_at": "2026-12-30T22:07:10.706146",
+      "message": ""
+    },
+    {
+      "script_name": "7y_09_calculate_features_monthly",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:07:07.512177",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_11_cleanup_old_data",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:05:11.040381",
+      "finished_at": "2026-12-30T22:05:13.268743",
+      "message": ""
+    },
+    {
+      "script_name": "7y_11_cleanup_old_data",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:05:11.040381",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_08_collect_corporate_events",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:04:41.443012",
+      "finished_at": "2026-12-30T22:05:11.037811",
+      "message": ""
+    },
+    {
+      "script_name": "7y_08_collect_corporate_events",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:04:41.443012",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_07_collect_etf",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:04:15.794142",
+      "finished_at": "2026-12-30T22:04:41.440648",
+      "message": ""
+    },
+    {
+      "script_name": "7y_07_collect_etf",
+      "status": "STARTED",
+      "records": 0,
+      "started_at": "2026-12-30T22:04:15.794142",
+      "finished_at": null,
+      "message": ""
+    },
+    {
+      "script_name": "7y_06_collect_valuation",
+      "status": "COMPLETED",
+      "records": 1,
+      "started_at": "2026-12-30T22:04:11.111614",
+      "finished_at": "2026-12-30T22:04:15.791505",
+      "message": ""
+    }
+  ]
+}
